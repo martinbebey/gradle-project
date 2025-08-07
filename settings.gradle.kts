@@ -12,15 +12,15 @@ pluginManagement {
         mavenCentral()
         gradlePluginPortal()
     }
-
-    // For custom repos
-    repositories.maven("https://my.location/repo"){ // For personal repository that is mirroring maven
-        credentials.username = "..."
-        credentials.password = "..."
-    }
+//
+//    // For custom repos
+//    repositories.maven("https://my.location/repo"){ // For personal repository that is mirroring maven
+//        credentials.username = "..."
+//        credentials.password = "..."
+//    }
 
     // For locally developed gradle plugins - include them here
-    includeBuild("gradle/plugins")
+//    includeBuild("gradle/plugins")
 }
 
 
@@ -28,13 +28,13 @@ pluginManagement {
 dependencyResolutionManagement {
     repositories.mavenCentral()
     repositories.google()
-    repositories.maven("https://my.location/repo"){ // For personal repository that is mirroring maven
-        credentials.username = "..."
-        credentials.password = "..."
-    }
+//    repositories.maven("https://my.location/repo"){ // For personal repository that is mirroring maven
+//        credentials.username = "..."
+//        credentials.password = "..."
+//    }
 
     // To include other components like patched libraries from maven central
-    includeBuild(".../my-other-project")
+//    includeBuild(".../my-other-project")
 }
 
 // Give a fixed name to the build - optional but will be derived from folder name if not set
