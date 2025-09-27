@@ -3,6 +3,7 @@
 plugins {
     id("java") // Java core functionality
     id("com.diffplug.spotless") // add dependency to the plugins build.gradle
+//    id("com.autonomousapps.dependency-analysis") // Can analyze code to tell you which dependencies should have api scope
 }
 
 java { // Extension of the Kotlin DSL that the java plugin adds

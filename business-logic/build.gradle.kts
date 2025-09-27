@@ -10,6 +10,24 @@ plugins{
 
 dependencies{
     // First you need scope/configuration
+    // implementation = scope/configuration followed by coordinates and version to point to component
     implementation(project(":data-model")) // depends on the data-model module
     implementation("org.apache.commons:commons-lang3:3.12.0")
+    implementation("org.slf4j:slf4j-api:1.7.36")
+
+    // api scope only on java libraries and not on applications
+    // dependencies added here are transitively available during compilation to other components
+    // DO NOT USE this if you don't know what you're doing, and only use implementation to keep
+    // track of who depends on what and can access what
+//    api("")
+
+//    runtimeOnly("group:name") // <-- only at runtime
+//    compileOnly("group:name") // <-- only at compile time
 }
+
+//configurations{
+//    compileClasspath // <- Compile time "view" (aka variant)
+//    runtimeClasspath // <- Runtime "view" (aka variant)
+//    compileClasspath.extendsFrom(implementation, compileOnly)
+//    runtimeClasspath.extendsFrom(implementation, runtimeOnly)
+//}

@@ -17,4 +17,7 @@ dependencies{
     // First you need scope/configuration
     implementation(project(":data-model")) // depends on the data-model module
     implementation(project(":business-logic"))
+
+    // For slf4j logger implementations
+    runtimeOnly("org.slf4j:slf4j-simple:1.7.36")
 }
