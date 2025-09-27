@@ -1,3 +1,5 @@
+import com.example.gradle.JarCount
+
 plugins {
     id("application")
     id("my-java-base")
@@ -8,10 +10,23 @@ plugins {
 //    toolchain.languageVersion.set((JavaLanguageVersion.of(17))) // Defines version of java to use for testing and compiling java code
 //}
 
+// If we want to count the jars that make up our applications
+// To run use ./gradlew :app:count --console=plain
+tasks.register<JarCount>("countJars"){
+    group = "My Group" // Used to group tasks
+    description = "Counts!"
+
+    allJars.from(tasks.jar)
+    allJars.from(configurations.runtimeClasspath)
+
+    // Output
+    countFile.set(layout.buildDirectory.file("gen/count.txt"))
+}
+
 // If you want a custom zip task
 // To run use ./gradlew :app:tasks or ./gradlew :app:bundle --console=plain
 tasks.register<Zip>("bundle"){
-    group = "My group" // Used to group tasks
+    group = "My Group" // Used to group tasks
     description = "Package it all!"
 
     // Specify files to include in the zip
