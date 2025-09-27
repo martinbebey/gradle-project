@@ -36,3 +36,14 @@ tasks.register<Zip>("bundle"){
     // Configure the output where the zip file should go
     destinationDirectory.set(layout.buildDirectory.dir("distribution"))
 }
+
+// To say our custom tasks are part of the build lifecycle
+tasks.build{
+    dependsOn(tasks.named("bundle"))
+}
+
+// Wiring tasks together using dependency
+tasks.register("buildAll"){
+    dependsOn(tasks.build)
+    dependsOn(tasks.named("countJars"))
+}
