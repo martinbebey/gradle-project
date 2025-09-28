@@ -14,10 +14,13 @@ application{
 }
 
 dependencies{
+    // Add dependency to the platform that contains dependency constraints with versions
+    implementation(platform("com.example:platform"))
+
     // First you need scope/configuration
     implementation(project(":data-model")) // depends on the data-model module
     implementation(project(":business-logic"))
 
     // For slf4j logger implementations
-    runtimeOnly("org.slf4j:slf4j-simple:1.7.36")
+    runtimeOnly("org.slf4j:slf4j-simple")
 }

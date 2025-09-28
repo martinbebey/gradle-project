@@ -9,11 +9,14 @@ plugins{
 //}
 
 dependencies{
+    // Add dependency to the platform that contains dependency constraints with versions
+    implementation(platform("com.example:platform"))
+
     // First you need scope/configuration
     // implementation = scope/configuration followed by coordinates and version to point to component
     implementation(project(":data-model")) // depends on the data-model module
-    implementation("org.apache.commons:commons-lang3:3.12.0")
-    implementation("org.slf4j:slf4j-api:1.7.36")
+    implementation("org.apache.commons:commons-lang3")
+    implementation("org.slf4j:slf4j-api")
 
     // api scope only on java libraries and not on applications
     // dependencies added here are transitively available during compilation to other components

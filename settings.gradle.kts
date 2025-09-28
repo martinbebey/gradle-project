@@ -21,6 +21,7 @@ pluginManagement {
 
     // For locally developed gradle plugins - include them here
     includeBuild("gradle/plugins")
+    includeBuild("gradle/platform")
 }
 
 
