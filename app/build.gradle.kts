@@ -22,5 +22,5 @@ dependencies{
     implementation(project(":business-logic"))
 
     // For slf4j logger implementations
-    runtimeOnly("org.slf4j:slf4j-simple")
+    runtimeOnly(libs.slf4j.simple)
 }

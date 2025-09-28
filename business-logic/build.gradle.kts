@@ -15,8 +15,8 @@ dependencies{
     // First you need scope/configuration
     // implementation = scope/configuration followed by coordinates and version to point to component
     implementation(project(":data-model")) // depends on the data-model module
-    implementation("org.apache.commons:commons-lang3")
-    implementation("org.slf4j:slf4j-api")
+    implementation(libs.commons.lang)
+    implementation(libs.slf4j.api)
 
     // api scope only on java libraries and not on applications
     // dependencies added here are transitively available during compilation to other components
