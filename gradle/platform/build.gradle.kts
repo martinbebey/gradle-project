@@ -16,4 +16,16 @@ dependencies.constraints{
     api("org.apache.commons:commons-lang3:3.12. 0")
     api("org.slf4j:slf4j-api:1.7.36")
     api("org.slf4j:slf4j-simple:1.7.36")
+
+//    api("com.google.guava:guava:28.0-jre") // Gradle might select higher due to transitive dependencies
+//    {
+//        // To prevent you can add this configuration block that can even force gradle to downgrade
+//        version{
+//            strictly("...")
+//            reject("...")
+//        }
+//    }
+
+    // To see what other dependencies gradle might pull in use ./gradlew :app:dependencies --configuration runtimeClasspath
+
 }
