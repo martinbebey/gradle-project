@@ -18,6 +18,14 @@ dependencies{
     implementation(libs.commons.lang)
     implementation(libs.slf4j.api)
 
+    testImplementation("org.junit.jupiter:junit-jupiter-api")
+
+    // Also need an engine to execute the test
+    testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
+
+    // For Integration testing source sets
+//    integrationTestImplementation("")
+
     // api scope only on java libraries and not on applications
     // dependencies added here are transitively available during compilation to other components
     // DO NOT USE this if you don't know what you're doing, and only use implementation to keep

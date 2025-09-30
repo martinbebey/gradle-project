@@ -7,6 +7,17 @@ plugins {
 //    id("com.autonomousapps.dependency-analysis") // Can analyze code to tell you which dependencies should have api scope
 }
 
+// To access source sets
+sourceSets.main{
+    // Configure where source sets are located
+//    java.setSrcDirs(listOf(layout.projectDirectory.dir("sources")))
+}
+sourceSets.test
+
+// If you need to write different types of tests
+// To create different source sets
+sourceSets.create("integrationTest")
+
 // Component metadata rules can be set to change what external dependencies are needed or not
 dependencies.components{
     // Inside the <> is the rule implementation to apply to the dependency
