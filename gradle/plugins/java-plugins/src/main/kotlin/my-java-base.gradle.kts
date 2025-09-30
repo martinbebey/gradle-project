@@ -49,8 +49,46 @@ tasks.compileTestJava{
 }
 
 tasks.test{
+    // Declare which test framework you want to use - in this case JUnit 5
+    useJUnitPlatform{
+        includeTags("slow")
+    }
 
+    // Set this for gradle to run tests in parallel so they finish faster
+    maxParallelForks = 4
+
+    // Memory of test/fork processes
+    maxHeapSize = "1g"
 }
+
+// Sometimes it makes sense to split tests into several groups
+// Option 1:
+tasks.register<Test>("testSlow"){
+    // To make this task work with the source sets
+    testClassesDirs = sourceSets.test.get().output.classesDirs
+    classpath = sourceSets.test.get().runtimeClasspath
+
+    // Using junit 5
+    useJUnitPlatform{
+        includeTags("slow")
+    }
+}
+
+// We want to run our test tasks when someone builds
+tasks.check{
+    dependsOn(tasks.named("testSlow"))
+}
+
+// Option 2 - define other source sets for separate tests
+// Then add in the module build.gradle integrationTestImplementation dependencies
+// Also create in the module src a new directory for integration tests
+tasks.register<Test>("integrationTest"){
+    testClassesDirs = sourceSets["integrationTest"].output.classesDirs
+    classpath = sourceSets["integrationTest"].runtimeClasspath
+
+    useJUnitPlatform()
+}
+
 
 tasks.javadoc{
 

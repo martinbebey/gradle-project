@@ -12,5 +12,5 @@ plugins{
 
 dependencies{
     // Add dependency to the platform that contains dependency constraints with versions
-    implementation(platform("com.example:platform"))
+    implementation(platform(project(":platform")))
 }

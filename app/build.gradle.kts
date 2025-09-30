@@ -15,7 +15,7 @@ application{
 
 dependencies{
     // Add dependency to the platform that contains dependency constraints with versions
-    implementation(platform("com.example:platform"))
+    implementation(platform(project(":platform")))
 
     // First you need scope/configuration
     implementation(project(":data-model")) // depends on the data-model module

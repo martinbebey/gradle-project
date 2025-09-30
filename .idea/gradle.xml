@@ -7,11 +7,6 @@
         <compositeConfiguration>
           <compositeBuild compositeDefinitionSource="SCRIPT">
             <builds>
-              <build path="$PROJECT_DIR$/gradle/platform" name="platform">
-                <projects>
-                  <project path="$PROJECT_DIR$/gradle/platform" />
-                </projects>
-              </build>
               <build path="$PROJECT_DIR$/gradle/plugins" name="plugins">
                 <projects>
                   <project path="$PROJECT_DIR$/gradle/plugins" />

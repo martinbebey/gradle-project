@@ -10,7 +10,7 @@ plugins{
 
 dependencies{
     // Add dependency to the platform that contains dependency constraints with versions
-    implementation(platform("com.example:platform"))
+    implementation(platform(project(":platform")))
 
     // First you need scope/configuration
     // implementation = scope/configuration followed by coordinates and version to point to component

@@ -21,7 +21,7 @@ pluginManagement {
 
     // For locally developed gradle plugins - include them here
     includeBuild("gradle/plugins")
-    includeBuild("gradle/platform")
+//    includeBuild("gradle/platform")
 }
 
 
@@ -46,3 +46,6 @@ rootProject.name = "my-project"
 include("app")
 include("business-logic")
 include("data-model")
+//include(":gradle:platform")
+include(":platform")
+project(":platform").projectDir = file("gradle/platform")
